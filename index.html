@@ -77,6 +77,12 @@
     border-radius: 8px; padding: 6px 12px;
   }
   button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .place-switch { display: inline-flex; gap: 4px; align-items: center; }
+  .place-switch a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
+  }
+  .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
   #ageBandPick { margin: 8px 0 12px; }
   #ageBandPick button { display: inline-flex; align-items: center; gap: 6px; }
   #ageBandPick button i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
@@ -188,6 +194,11 @@
       <option value="2020">2020</option>
       <option value="2024" selected>2024</option>
     </select>
+    <span class="place-switch">
+      <a href="index.html" data-page="index.html" class="on" data-i18n="placeTw">台灣</a>
+      <a href="us.html" data-page="us.html" data-i18n="placeUs">美國</a>
+      <a href="compare.html" data-page="compare.html" data-i18n="placeBoth">對照</a>
+    </span>
     <span data-i18n="yearHint">方向鍵可換年</span>
     <span class="lang-pick">
       <label for="uiLang" data-i18n="langLabel">語言</label>
@@ -1188,8 +1199,19 @@ function setYear(y) {
   if (!names.includes(selectedCounty)) selectedCounty = names.includes("臺北市") ? "臺北市" : names[0];
   render();
 }
+function syncPlaceLinks() {
+  document.querySelectorAll(".place-switch a").forEach((a) => {
+    const params = new URLSearchParams();
+    if (I18N.lang === "en") params.set("lang", "en");
+    const y = document.getElementById("electionYear");
+    if (y && y.value) params.set("year", y.value);
+    const q = params.toString();
+    a.href = a.dataset.page + (q ? "?" + q : "");
+  });
+}
 function render() {
   I18N.apply();
+  syncPlaceLinks();
   renderYears();
   renderLegend();
   renderKpis();
