@@ -49,9 +49,8 @@
   }
   .yearbar {
     position: sticky; top: 0; z-index: 8;
-    background: rgba(7, 13, 22, .9);
+    background: #0c1626;
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(12px);
   }
   .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
   .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
@@ -61,6 +60,12 @@
     border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
   }
   .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .year-picks button {
+    font: inherit; color: var(--ink); cursor: pointer;
+    border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 5px 10px;
+  }
+  .year-picks button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
   .wrap { padding: 28px 20px 46vh; }
   h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
   h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
@@ -120,6 +125,13 @@
 <div class="shell">
 <div class="yearbar">
   <div class="yearbar-inner">
+    <span class="year-picks" id="yearPicks">
+      <button type="button" data-year="all" aria-pressed="true">四年</button>
+      <button type="button" data-year="2012">2012</button>
+      <button type="button" data-year="2016">2016</button>
+      <button type="button" data-year="2020">2020</button>
+      <button type="button" data-year="2024">2024</button>
+    </span>
     <span class="place-switch">
       <a href="index.html">台灣</a>
       <a href="us.html">美國</a>
@@ -178,7 +190,7 @@
   <div class="card">
     <table>
       <thead>
-        <tr><th>模型</th><th class="num">臺灣四年</th><th class="num">2012</th><th class="num">2016</th><th class="num">2020</th><th class="num">2024</th></tr>
+        <tr><th>模型</th><th class="num">臺灣四年</th><th class="num" data-year="2012">2012</th><th class="num" data-year="2016">2016</th><th class="num" data-year="2020">2020</th><th class="num" data-year="2024">2024</th></tr>
       </thead>
       <tbody>
         <tr><td>上一屆</td><td class="num">0.0793</td><td class="num">0.0402</td><td class="num">0.0979</td><td class="num">0.0193</td><td class="num">0.1596</td></tr>
@@ -190,7 +202,7 @@
   <div class="card" style="margin-top:12px">
     <table>
       <thead>
-        <tr><th>模型</th><th class="num">美國四年</th><th class="num">2012</th><th class="num">2016</th><th class="num">2020</th><th class="num">2024</th></tr>
+        <tr><th>模型</th><th class="num">美國四年</th><th class="num" data-year="2012">2012</th><th class="num" data-year="2016">2016</th><th class="num" data-year="2020">2020</th><th class="num" data-year="2024">2024</th></tr>
       </thead>
       <tbody>
         <tr><td>上一屆</td><td class="num">0.0345</td><td class="num">0.0343</td><td class="num">0.0661</td><td class="num">0.0189</td><td class="num">0.0187</td></tr>
@@ -269,6 +281,35 @@
   });
   window.addEventListener("scroll", mark, { passive: true });
   mark();
+  var picks = document.getElementById("yearPicks");
+  function showYear(year) {
+    picks.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.year === year ? "true" : "false");
+    });
+    document.querySelectorAll("table").forEach(function (table) {
+      var head = table.tHead && table.tHead.rows[0];
+      if (!head) return;
+      var yearCols = [];
+      for (var i = 0; i < head.cells.length; i++) {
+        if (head.cells[i].dataset.year) yearCols.push(i);
+      }
+      if (!yearCols.length) return;
+      for (var r = 0; r < table.rows.length; r++) {
+        yearCols.forEach(function (i) {
+          if (!table.rows[r].cells[i]) return;
+          var colYear = head.cells[i].dataset.year;
+          table.rows[r].cells[i].style.display = (year === "all" || colYear === year) ? "" : "none";
+        });
+      }
+    });
+  }
+  picks.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    showYear(b.dataset.year);
+  });
+  var start = new URLSearchParams(location.search).get("year");
+  if (start && picks.querySelector('[data-year="' + start + '"]')) showYear(start);
 })();
 </script>
 </body>

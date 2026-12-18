@@ -19,12 +19,14 @@
   .side nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 16px; border-left: 2px solid transparent; }
   .side nav a:hover, .side nav a.on { color: var(--accent); border-left-color: var(--accent); background: rgba(62, 224, 197, .07); }
   .shell { margin-left: 228px; min-height: 100vh; background: radial-gradient(700px 240px at 90% -10%, rgba(76, 195, 255, .14), transparent 55%), linear-gradient(rgba(76, 195, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(76, 195, 255, .035) 1px, transparent 1px), var(--bg); background-size: auto, 28px 28px, 28px 28px, auto; }
-  .yearbar { position: sticky; top: 0; z-index: 8; background: rgba(7, 13, 22, .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+  .yearbar { position: sticky; top: 0; z-index: 8; background: #0c1626; border-bottom: 1px solid var(--line); }
   .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
   .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
   .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .yearbar label, .yearbar span { color: var(--muted); font-size: 13px; }
-  select, button { font: inherit; color: var(--ink); cursor: pointer; border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px; }
+  select, button { font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark; border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px; }
+  button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
   .place-switch { display: inline-flex; gap: 4px; }
   .place-switch a { color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px; }
   .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
@@ -81,6 +83,16 @@
   <div class="yearbar-inner">
     <label for="electionYear" data-k="yearLabel">選舉年</label>
     <select id="electionYear"></select>
+    <span class="year-picks" id="yearPicks">
+      <button type="button" data-year="1996">1996</button>
+      <button type="button" data-year="2000">2000</button>
+      <button type="button" data-year="2004">2004</button>
+      <button type="button" data-year="2008">2008</button>
+      <button type="button" data-year="2012">2012</button>
+      <button type="button" data-year="2016">2016</button>
+      <button type="button" data-year="2020">2020</button>
+      <button type="button" data-year="2024">2024</button>
+    </span>
     <span class="place-switch">
       <a href="index.html" data-page="index.html" data-k="placeTw">台灣</a>
       <a href="us.html" data-page="us.html" data-k="placeUs">美國</a>
@@ -152,6 +164,6 @@
 <script src="data.js"></script>
 <script src="extra.js"></script>
 <script src="us_data.js"></script>
-<script src="compare.js?v=16be46d"></script>
+<script src="compare.js?v=20261219"></script>
 </body>
 </html>

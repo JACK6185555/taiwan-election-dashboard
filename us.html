@@ -49,16 +49,17 @@
   }
   .yearbar {
     position: sticky; top: 0; z-index: 8;
-    background: rgba(7, 13, 22, .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+    background: #0c1626; border-bottom: 1px solid var(--line);
   }
   .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
   .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
   .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .yearbar label, .yearbar span, .seg span { color: var(--muted); font-size: 13px; margin-right: 4px; }
   .yearbar select, .seg select {
-    font: inherit; color: var(--ink); cursor: pointer;
+    font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark;
     border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 28px 6px 12px;
   }
+  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
   button {
     font: inherit; color: var(--ink); cursor: pointer;
     border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px;
@@ -163,6 +164,16 @@
   <div class="yearbar-inner">
     <label for="electionYear" data-k="yearLabel">選舉年</label>
     <select id="electionYear"></select>
+    <span class="year-picks" id="yearPicks">
+      <button type="button" data-year="1996">1996</button>
+      <button type="button" data-year="2000">2000</button>
+      <button type="button" data-year="2004">2004</button>
+      <button type="button" data-year="2008">2008</button>
+      <button type="button" data-year="2012">2012</button>
+      <button type="button" data-year="2016">2016</button>
+      <button type="button" data-year="2020">2020</button>
+      <button type="button" data-year="2024">2024</button>
+    </span>
     <span class="place-switch">
       <a href="index.html" data-page="index.html" data-k="placeTw">台灣</a>
       <a href="us.html" data-page="us.html" class="on" data-k="placeUs">美國</a>
@@ -298,6 +309,6 @@
 <div id="tip" hidden></div>
 <script src="us_map.js"></script>
 <script src="us_data.js"></script>
-<script src="us.js?v=16be46d"></script>
+<script src="us.js?v=20261219"></script>
 </body>
 </html>

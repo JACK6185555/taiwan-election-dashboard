@@ -55,9 +55,8 @@
   }
   .yearbar {
     position: sticky; top: 0; z-index: 8;
-    background: rgba(7, 13, 22, .9);
+    background: #0c1626;
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(12px);
   }
   .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
   .yearbar-inner {
@@ -67,10 +66,11 @@
   .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .yearbar label, .yearbar span, .seg span { color: var(--muted); font-size: 13px; margin-right: 4px; }
   .yearbar select, .seg select {
-    font: inherit; color: var(--ink); cursor: pointer;
+    font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark;
     border: 1px solid #2a4660; background: #0e1826;
     border-radius: 8px; padding: 6px 28px 6px 12px;
   }
+  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
   button {
     font: inherit; color: var(--ink); cursor: pointer;
     border: 1px solid #2a4660; background: #0e1826;
@@ -194,6 +194,16 @@
       <option value="2020">2020</option>
       <option value="2024" selected>2024</option>
     </select>
+    <span class="year-picks" id="yearPicks">
+      <button type="button" data-year="1996">1996</button>
+      <button type="button" data-year="2000">2000</button>
+      <button type="button" data-year="2004">2004</button>
+      <button type="button" data-year="2008">2008</button>
+      <button type="button" data-year="2012">2012</button>
+      <button type="button" data-year="2016">2016</button>
+      <button type="button" data-year="2020">2020</button>
+      <button type="button" data-year="2024">2024</button>
+    </span>
     <span class="place-switch">
       <a href="index.html" data-page="index.html" class="on" data-i18n="placeTw">台灣</a>
       <a href="us.html" data-page="us.html" data-i18n="placeUs">美國</a>
@@ -577,6 +587,9 @@ function lineChart(host, points, opts) {
 function renderYears() {
   const sel = document.getElementById("electionYear");
   if (sel && sel.value !== String(electionYear)) sel.value = String(electionYear);
+  document.querySelectorAll("#yearPicks button").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.year === String(electionYear) ? "true" : "false");
+  });
   document.title = tf("docTitle", { year: electionYear });
 }
 function renderLegend() {
@@ -1247,6 +1260,11 @@ function render() {
 }
 document.getElementById("electionYear").addEventListener("change", (ev) => {
   setYear(Number(ev.target.value));
+});
+document.getElementById("yearPicks").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  setYear(Number(b.dataset.year));
 });
 document.getElementById("uiLang").addEventListener("change", (ev) => {
   I18N.lang = ev.target.value === "en" ? "en" : "zh";
