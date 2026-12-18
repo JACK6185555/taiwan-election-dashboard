@@ -61,7 +61,7 @@
     border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
   }
   .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
-  .wrap { padding: 28px 20px 72px; }
+  .wrap { padding: 28px 20px 46vh; }
   h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
   h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
   h2 { font-size: 26px; margin: 42px 0 8px; scroll-margin-top: 72px; }
@@ -249,5 +249,27 @@
   </footer>
 </div>
 </div>
+<script>
+(function () {
+  var links = document.querySelectorAll(".side nav a");
+  function mark() {
+    var current = links[0];
+    document.querySelectorAll(".wrap h2").forEach(function (node) {
+      if (node.getBoundingClientRect().top < 120) {
+        var match = document.querySelector('.side nav a[href="#' + node.id + '"]');
+        if (match) current = match;
+      }
+    });
+    links.forEach(function (a) { a.classList.toggle("on", a === current); });
+  }
+  links.forEach(function (a) {
+    a.addEventListener("click", function () {
+      links.forEach(function (x) { x.classList.toggle("on", x === a); });
+    });
+  });
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
 </body>
 </html>

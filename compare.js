@@ -149,6 +149,8 @@
     years.forEach((y, i) => {
       const tx = svg("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: y === year ? "#3ee0c5" : "#8ea4bb" });
       tx.textContent = String(y);
+      tx.style.cursor = "pointer";
+      tx.addEventListener("click", () => setYear(y));
       s.append(tx);
     });
     series.forEach((ser) => {

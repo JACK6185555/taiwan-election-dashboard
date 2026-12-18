@@ -282,8 +282,10 @@
     }
     years.forEach((y, i) => {
       if (opts.labelEvery && i % opts.labelEvery) return;
-      const tx = svg("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: "#8ea4bb" });
+      const tx = svg("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: y === year ? "#3ee0c5" : "#8ea4bb" });
       tx.textContent = String(y);
+      tx.style.cursor = "pointer";
+      tx.addEventListener("click", () => setYear(y));
       s.append(tx);
     });
     series.forEach((ser) => {
@@ -328,8 +330,10 @@
       s.append(val);
       if (d.tip) bindTip(bar, d.tip);
       if (d.postal) {
-        bar.style.cursor = "pointer";
-        bar.addEventListener("click", () => selectState(d.postal));
+        [label, bar, val].forEach((node) => {
+          node.style.cursor = "pointer";
+          node.addEventListener("click", () => selectState(d.postal));
+        });
       }
     });
   }
@@ -359,6 +363,10 @@
       r.addEventListener("click", () => { if (d.year) setYear(d.year); });
       const tx = svg("text", { x: (x + w / 2).toFixed(1), y: H - 36, "text-anchor": "end", "font-size": 11, fill: "#d5e4f2", transform: "rotate(-40 " + (x + w / 2).toFixed(1) + " " + (H - 36) + ")" });
       tx.textContent = d.label;
+      if (d.year) {
+        tx.style.cursor = "pointer";
+        tx.addEventListener("click", () => setYear(d.year));
+      }
       s.append(tx);
     });
   }
@@ -732,6 +740,7 @@
       btn.type = "button";
       btn.dataset.band = String(i);
       btn.setAttribute("aria-pressed", ageBandOn.has(i) ? "true" : "false");
+      if (ageBandOn.size === 1 && ageBandOn.has(i)) btn.title = "至少留一個年齡組";
       const sw = document.createElement("i");
       sw.style.background = AGE_COLORS[i];
       btn.append(sw, document.createTextNode(lab));

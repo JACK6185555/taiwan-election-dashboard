@@ -61,6 +61,10 @@ function multiLine(host, xs, series, opts) {
     if (!show) return;
     const tx = svg("text", { x: X(i), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: x === electionYear ? "#3ee0c5" : "#8ea4bb" });
     tx.textContent = String(x);
+    if (FYP.electionYears.includes(x)) {
+      tx.style.cursor = "pointer";
+      tx.addEventListener("click", () => setYear(x));
+    }
     s.append(tx);
   });
 }
@@ -239,6 +243,8 @@ function renderBallots() {
     b.addEventListener("click", () => setYear(d.year));
     const tx = svg("text", { x: x + group / 2, y: H - 12, "text-anchor": "middle", "font-size": 12, fill: d.year === electionYear ? "#3ee0c5" : "#d7e7f5" });
     tx.textContent = String(d.year);
+    tx.style.cursor = "pointer";
+    tx.addEventListener("click", () => setYear(d.year));
     s.append(tx);
   });
   const unit = svg("text", { x: pad.l, y: 12, "font-size": 11, fill: "#8ea4bb" });
@@ -332,6 +338,7 @@ function renderAgeBands() {
   const pickHost = document.getElementById("ageBandPick");
   pickHost.replaceChildren(...labels.map((band, i) => {
     const button = el("button", { type: "button", "aria-pressed": ageBandOn.has(i) ? "true" : "false", "data-band": String(i) });
+    if (ageBandOn.size === 1 && ageBandOn.has(i)) button.title = "至少留一個年齡組";
     const sw = el("i");
     sw.style.background = AGE_COLORS[i];
     button.append(sw, document.createTextNode(band));
@@ -470,6 +477,8 @@ function renderMacro() {
     if (y < vac[0].year || y > vac[vac.length - 1].year) return;
     const tx = svg("text", { x: X({ year: y, month: 1 }), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: y === electionYear ? "#3ee0c5" : "#8ea4bb" });
     tx.textContent = String(y);
+    tx.style.cursor = "pointer";
+    tx.addEventListener("click", () => setYear(y));
     s.append(tx);
   });
 }
