@@ -187,7 +187,7 @@
 <div class="yearbar">
   <div class="yearbar-inner" id="years">
     <label for="electionYear" data-i18n="yearLabel">選舉年</label>
-    <select id="electionYear" size="8" title="點一年即可更換">
+    <select id="electionYear" title="選擇年份">
       <option value="1996">1996</option>
       <option value="2000">2000</option>
       <option value="2004">2004</option>
@@ -373,7 +373,7 @@
 <script src="maps.js"></script>
 <script src="data.js"></script>
 <script src="extra.js"></script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=20261219f"></script>
 <script src="charts_extra.js?v=16be46d"></script>
 <script>
 const GEO = ["臺北市","新北市","臺北縣","基隆市","桃園市","桃園縣","新竹市","新竹縣","苗栗縣","臺中市","臺中縣","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","臺南市","臺南縣","高雄市","高雄縣","屏東縣","宜蘭縣","花蓮縣","臺東縣","澎湖縣","金門縣","連江縣"];
@@ -1203,7 +1203,26 @@ function runCheck() {
     host.textContent = t("checkBad") + err.join("、");
   } else {
     host.className = "check ok";
-    host.textContent = t("checkOk");
+    const shown = electionYear;
+    const turnShown = turnoutOf(shown);
+    const winner = FYP.nationalCandidates.find((d) => d.year === shown && d.elected);
+    const popRow = FYP.pop["區域別總計"] && FYP.pop["區域別總計"][String(shown)];
+    const gdpRow = FYP.gdp.find((d) => d.year === shown);
+    const cov = FYP.censusCoverage.find((d) => d.election === shown);
+    const censusBlock = cov && cov.census ? FYP.census[String(cov.census)] : null;
+    const censusTotal = censusBlock && censusBlock.rows.find((r) => r.area === "總計");
+    const vars = {
+      year: shown,
+      turnout: turnShown ? pct(turnShown.turnout) : "—",
+      name: winner ? I18N.who(winner.president) : "—",
+      votes: winner ? fmt(winner.votes) : "—",
+      share: winner ? pct(winner.share) : "—",
+      pop: popRow && popRow.pop != null ? fmt(popRow.pop) : "—",
+      gdp: gdpRow && gdpRow.current != null ? fmt(gdpRow.current) : "—",
+      censusYear: cov && cov.census ? cov.census : "",
+      va: censusTotal ? fmt(censusTotal.va) : ""
+    };
+    host.textContent = censusTotal ? tf("checkOkCensus", vars) : tf("checkOk", vars);
   }
 }
 function selectCounty(name) {

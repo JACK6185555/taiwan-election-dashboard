@@ -61,7 +61,8 @@
       detailEdu: "25 歲以上學士以上", detailIncome: "家庭所得中位數", detailUnemp: "失業率",
       detailGdp: "名目州生產毛額", detailAge: "年齡組占比",
       million: "百萬美元", billion: "十億美元",
-      checkOk: "這一頁的關鍵關係和來源表一致：2024 年 {winner} {votes} 票（{share}），普選票高於 {runner}。2000 與 2016 年普選票最高的人不是選舉人團當選人。51 個州與特區都在表裡。",
+      checkOk: "這一頁的關鍵關係和來源表一致：{year} 年 {winner} {votes} 票（{share}），普選票高於 {runner}。2000 與 2016 年普選票最高的人不是選舉人團當選人。51 個州與特區都在表裡。",
+      checkOkSplit: "這一頁的關鍵關係和來源表一致：{year} 年選舉人團當選人 {winner} {votes} 票（{share}），普選票最高的是 {leader}。2000 與 2016 年普選票最高的人不是選舉人團當選人。51 個州與特區都在表裡。",
       checkBad: "檢查沒有通過：",
       scriptError: "頁面腳本錯誤：",
       covHead: "選舉年是否有全國數字",
@@ -130,7 +131,8 @@
       detailEdu: "Bachelor’s or higher, age 25+", detailIncome: "Median household income", detailUnemp: "Unemployment",
       detailGdp: "Nominal state GDP", detailAge: "Age-band shares",
       million: "million USD", billion: "billion USD",
-      checkOk: "The key identities match the source tables: in 2024 {winner} has {votes} votes ({share}), ahead of {runner}. In 2000 and 2016 the popular-vote leader is not the electoral winner. All 51 units are in the table.",
+      checkOk: "The key identities match the source tables: in {year} {winner} has {votes} votes ({share}), ahead of {runner}. In 2000 and 2016 the popular-vote leader is not the electoral winner. All 51 units are in the table.",
+      checkOkSplit: "The key identities match the source tables: in {year} the electoral winner {winner} has {votes} votes ({share}), and the popular-vote leader is {leader}. In 2000 and 2016 the popular-vote leader is not the electoral winner. All 51 units are in the table.",
       checkBad: "Check failed: ",
       scriptError: "Page script error: ",
       covHead: "Whether a national figure exists",
@@ -1012,7 +1014,19 @@
       return;
     }
     host.className = "check ok";
-    host.textContent = tf("checkOk", { winner: trump.name, votes: fmt(trump.votes), share: pct(trump.share), runner: harris.name });
+    const winnerNow = officeWinner(year);
+    const leader = popularLeader(year);
+    const ranked = US.nationalCandidates[String(year)].filter((c) => !c.residual).slice().sort((a, b) => b.votes - a.votes);
+    const runner = ranked.find((c) => winnerNow && c.key !== winnerNow.key) || null;
+    const same = Boolean(winnerNow && leader && winnerNow.key === leader.key);
+    host.textContent = tf(same ? "checkOk" : "checkOkSplit", {
+      year: year,
+      winner: candidateLabel(winnerNow),
+      votes: winnerNow ? fmt(winnerNow.votes) : "—",
+      share: winnerNow ? pct(winnerNow.share) : "—",
+      runner: candidateLabel(same ? runner : leader),
+      leader: candidateLabel(leader)
+    });
   }
 
   function markSide() {
