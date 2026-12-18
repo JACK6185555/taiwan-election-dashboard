@@ -211,9 +211,6 @@
       });
     }
     yearSel.value = String(year);
-    document.querySelectorAll("#yearPicks button").forEach((b) => {
-      b.setAttribute("aria-pressed", b.dataset.year === String(year) ? "true" : "false");
-    });
     document.querySelectorAll(".place-switch a").forEach((a) => {
       const params = new URLSearchParams();
       if (lang === "en") params.set("lang", "en");
@@ -1063,11 +1060,6 @@
     host.textContent = t("scriptError") + ev.message;
   });
   document.getElementById("electionYear").addEventListener("change", (ev) => setYear(ev.target.value));
-  document.getElementById("yearPicks").addEventListener("click", (ev) => {
-    const b = ev.target.closest("button");
-    if (!b) return;
-    setYear(b.dataset.year);
-  });
   document.getElementById("uiLang").addEventListener("change", (ev) => {
     lang = ev.target.value === "en" ? "en" : "zh";
     try { localStorage.setItem("fyp-lang", lang); } catch (e) { /* private mode */ }
@@ -1084,7 +1076,7 @@
     renderTurnout();
   });
   document.addEventListener("keydown", (ev) => {
-    if (ev.target.matches("input, textarea, select")) return;
+    if (ev.target.matches("input, textarea, select") || ev.target.closest(".yeardrop-menu")) return;
     const i = US.electionYears.indexOf(year);
     if (ev.key === "ArrowRight" && i < US.electionYears.length - 1) setYear(US.electionYears[i + 1]);
     if (ev.key === "ArrowLeft" && i > 0) setYear(US.electionYears[i - 1]);

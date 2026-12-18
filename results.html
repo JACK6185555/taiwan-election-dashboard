@@ -60,12 +60,7 @@
     border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
   }
   .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
-  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-  .year-picks button {
-    font: inherit; color: var(--ink); cursor: pointer;
-    border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 5px 10px;
-  }
-  .year-picks button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .yearbar label { color: var(--muted); font-size: 13px; }
   .wrap { padding: 28px 20px 46vh; }
   h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
   h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
@@ -125,13 +120,14 @@
 <div class="shell">
 <div class="yearbar">
   <div class="yearbar-inner">
-    <span class="year-picks" id="yearPicks">
-      <button type="button" data-year="all" aria-pressed="true">四年</button>
-      <button type="button" data-year="2012">2012</button>
-      <button type="button" data-year="2016">2016</button>
-      <button type="button" data-year="2020">2020</button>
-      <button type="button" data-year="2024">2024</button>
-    </span>
+    <label for="electionYear">年份</label>
+    <select id="electionYear">
+      <option value="all" selected>四年</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024">2024</option>
+    </select>
     <span class="place-switch">
       <a href="index.html">台灣</a>
       <a href="us.html">美國</a>
@@ -261,6 +257,7 @@
   </footer>
 </div>
 </div>
+<script src="yeardrop.js?v=20261219c"></script>
 <script>
 (function () {
   var links = document.querySelectorAll(".side nav a");
@@ -281,11 +278,8 @@
   });
   window.addEventListener("scroll", mark, { passive: true });
   mark();
-  var picks = document.getElementById("yearPicks");
+  var sel = document.getElementById("electionYear");
   function showYear(year) {
-    picks.querySelectorAll("button").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.year === year ? "true" : "false");
-    });
     document.querySelectorAll("table").forEach(function (table) {
       var head = table.tHead && table.tHead.rows[0];
       if (!head) return;
@@ -303,13 +297,12 @@
       }
     });
   }
-  picks.addEventListener("click", function (ev) {
-    var b = ev.target.closest("button");
-    if (!b) return;
-    showYear(b.dataset.year);
-  });
+  sel.addEventListener("change", function () { showYear(sel.value); });
   var start = new URLSearchParams(location.search).get("year");
-  if (start && picks.querySelector('[data-year="' + start + '"]')) showYear(start);
+  if (start && sel.querySelector('option[value="' + start + '"]')) {
+    sel.value = start;
+    showYear(start);
+  }
 })();
 </script>
 </body>

@@ -26,7 +26,6 @@
   .yearbar label, .yearbar span { color: var(--muted); font-size: 13px; }
   select, button { font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark; border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px; }
   button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
-  .year-picks { display: inline-flex; gap: 4px; flex-wrap: wrap; }
   .place-switch { display: inline-flex; gap: 4px; }
   .place-switch a { color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px; }
   .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
@@ -82,17 +81,16 @@
 <div class="yearbar">
   <div class="yearbar-inner">
     <label for="electionYear" data-k="yearLabel">選舉年</label>
-    <select id="electionYear"></select>
-    <span class="year-picks" id="yearPicks">
-      <button type="button" data-year="1996">1996</button>
-      <button type="button" data-year="2000">2000</button>
-      <button type="button" data-year="2004">2004</button>
-      <button type="button" data-year="2008">2008</button>
-      <button type="button" data-year="2012">2012</button>
-      <button type="button" data-year="2016">2016</button>
-      <button type="button" data-year="2020">2020</button>
-      <button type="button" data-year="2024">2024</button>
-    </span>
+    <select id="electionYear">
+      <option value="1996">1996</option>
+      <option value="2000">2000</option>
+      <option value="2004">2004</option>
+      <option value="2008">2008</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024" selected>2024</option>
+    </select>
     <span class="place-switch">
       <a href="index.html" data-page="index.html" data-k="placeTw">台灣</a>
       <a href="us.html" data-page="us.html" data-k="placeUs">美國</a>
@@ -164,6 +162,7 @@
 <script src="data.js"></script>
 <script src="extra.js"></script>
 <script src="us_data.js"></script>
-<script src="compare.js?v=20261219"></script>
+<script src="yeardrop.js?v=20261219c"></script>
+<script src="compare.js?v=20261219c"></script>
 </body>
 </html>
