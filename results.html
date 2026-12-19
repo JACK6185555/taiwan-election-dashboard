@@ -95,6 +95,10 @@
   .fill.us { background: linear-gradient(90deg, #1d6f99, var(--accent-2)); }
   .fill.warn { background: linear-gradient(90deg, #8a5a22, #e0b15a); }
   .bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  svg.chart text { font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; }
   .score { display: flex; align-items: baseline; gap: 10px; }
   .score strong { font-size: 42px; letter-spacing: -.04em; color: var(--accent); }
   footer { color: var(--muted); font-size: 13px; }
@@ -116,6 +120,7 @@
   <nav>
     <a class="on" href="#score">完成度</a>
     <a href="#core">核心誤差</a>
+    <a href="#groups">特徵組</a>
     <a href="#encoder">共享編碼器</a>
     <a href="#spatial">空間模型</a>
     <a href="#interval">區間</a>
@@ -183,6 +188,201 @@
       <div class="bar"><span class="name">Ridge</span><span class="track"><span class="fill us" style="width:97.3%"></span></span><b>0.0539</b></div>
       <div class="bar"><span class="name">HistGradient</span><span class="track"><span class="fill us" style="width:100%"></span></span><b>0.0554</b></div>
       <p class="lede" style="margin:8px 0 0">條的長度以 HistGradientBoosting 0.0554 為滿格。2016 年訓練模型略低於上一屆 0.0661。四年平均仍是上一屆最低。</p>
+    </div>
+  </div>
+
+  <h2 id="groups">特徵組</h2>
+  <p class="lede">同一套時間外回測。條越短越好。青線是上一屆得票原值，沒有再配係數。金條是 Ridge，藍條是 Random Forest。這張圖不改核心主表的 0.0793 與 0.0345。</p>
+  <div class="split">
+    <div class="card">
+      <h3>臺灣 · 特徵組</h3>
+      <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆原值</span><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#4cc3ff"></i>Random Forest</span></div>
+      <svg class="chart" viewBox="0 0 760 320" role="img" aria-label="臺灣特徵組四年平均 MAE。只有上一屆加經濟的 Ridge 0.0725 低於上一屆 0.0793，Random Forest 都更高。只有教育或只有經濟明顯更高。">
+        <line x1="408.9" y1="18" x2="408.9" y2="300" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="46">上一屆</text>
+          <rect x="176" y="32" width="232.9" height="14" rx="3" fill="#3ee0c5"/>
+          <text x="414" y="44" fill="#e7f1fb">0.0793</text>
+          <text x="8" y="94">+經濟</text>
+          <rect x="176" y="74" width="213" height="12" rx="3" fill="#e0b15a"/>
+          <text x="394" y="84" fill="#e7f1fb">0.0725</text>
+          <rect x="176" y="90" width="259.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="440" y="100" fill="#e7f1fb">0.0882</text>
+          <text x="8" y="142">+教育</text>
+          <rect x="176" y="122" width="261.4" height="12" rx="3" fill="#e0b15a"/>
+          <text x="442" y="132" fill="#e7f1fb">0.0890</text>
+          <rect x="176" y="138" width="272.6" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="454" y="148" fill="#e7f1fb">0.0928</text>
+          <text x="8" y="190">+教育+經濟</text>
+          <rect x="176" y="170" width="228" height="12" rx="3" fill="#e0b15a"/>
+          <text x="410" y="180" fill="#e7f1fb">0.0776</text>
+          <rect x="176" y="186" width="277.9" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="460" y="196" fill="#e7f1fb">0.0946</text>
+          <text x="8" y="238">只有經濟</text>
+          <rect x="176" y="218" width="310.8" height="12" rx="3" fill="#e0b15a"/>
+          <text x="492" y="228" fill="#e7f1fb">0.1058</text>
+          <rect x="176" y="234" width="355.7" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="538" y="244" fill="#e7f1fb">0.1211</text>
+          <text x="8" y="286">只有教育</text>
+          <rect x="176" y="266" width="391" height="12" rx="3" fill="#e0b15a"/>
+          <text x="572" y="276" fill="#e7f1fb">0.1331</text>
+          <rect x="176" y="282" width="421.8" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="604" y="292" fill="#e7f1fb">0.1436</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格是 0.16。金條 0.0725 在青線左邊，但同組藍條 0.0882 在右邊。不能寫成「加入經濟就更好」。</p>
+    </div>
+    <div class="card">
+      <h3>美國 · 特徵組</h3>
+      <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆原值</span><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#4cc3ff"></i>Random Forest</span></div>
+      <svg class="chart" viewBox="0 0 760 320" role="img" aria-label="美國特徵組四年平均 MAE。所有加上教育或經濟的模型都高於上一屆 0.0345。拿掉上一屆之後誤差約 0.12 到 0.13。">
+        <line x1="284.1" y1="18" x2="284.1" y2="300" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="46">上一屆</text>
+          <rect x="176" y="32" width="108.1" height="14" rx="3" fill="#3ee0c5"/>
+          <text x="290" y="44" fill="#e7f1fb">0.0345</text>
+          <text x="8" y="94">+經濟</text>
+          <rect x="176" y="74" width="137.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="320" y="84" fill="#e7f1fb">0.0440</text>
+          <rect x="176" y="90" width="145.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="328" y="100" fill="#e7f1fb">0.0463</text>
+          <text x="8" y="142">+教育</text>
+          <rect x="176" y="122" width="132.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="314" y="132" fill="#e7f1fb">0.0424</text>
+          <rect x="176" y="138" width="141.3" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="324" y="148" fill="#e7f1fb">0.0451</text>
+          <text x="8" y="190">+教育+經濟</text>
+          <rect x="176" y="170" width="137.2" height="12" rx="3" fill="#e0b15a"/>
+          <text x="320" y="180" fill="#e7f1fb">0.0438</text>
+          <rect x="176" y="186" width="148.5" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="330" y="196" fill="#e7f1fb">0.0474</text>
+          <text x="8" y="238">只有經濟</text>
+          <rect x="176" y="218" width="402.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="584" y="228" fill="#e7f1fb">0.1286</text>
+          <rect x="176" y="234" width="375.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="558" y="244" fill="#e7f1fb">0.1197</text>
+          <text x="8" y="286">只有教育</text>
+          <rect x="176" y="266" width="408.3" height="12" rx="3" fill="#e0b15a"/>
+          <text x="590" y="276" fill="#e7f1fb">0.1303</text>
+          <rect x="176" y="282" width="369.4" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="552" y="292" fill="#e7f1fb">0.1179</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格是 0.15。含上一屆的組都在青線右邊。沒有上一屆的組大約是三到四倍長。</p>
+    </div>
+  </div>
+
+  <h3>臺灣核心模型 · 拿掉一組</h3>
+  <p class="lede">16 個特徵的核心模型。每一列是拿掉該組之後的四屆平均 MAE。青線仍是 0.0793。三個模型的每一條都在線的右邊。</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#d18bd0"></i>HistGradientBoosting</span><span><i style="background:#4cc3ff"></i>Random Forest</span><span><i style="background:#3ee0c5"></i>上一屆原值</span></div>
+    <svg class="chart" viewBox="0 0 760 340" role="img" aria-label="臺灣拿掉特徵組後的 MAE。全部特徵的 Ridge 是 0.1786。只配上一屆的 Ridge 是 0.1013，仍高於不配係數的 0.0793。">
+      <line x1="310.7" y1="16" x2="310.7" y2="324" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+      <g font-size="13" fill="#c5d5e6">
+        <text x="4" y="40">全部特徵</text>
+        <rect x="168" y="26" width="321.5" height="9" rx="2" fill="#e0b15a"/><text x="500" y="34" fill="#e7f1fb">0.1786</text>
+        <rect x="168" y="37" width="214" height="9" rx="2" fill="#d18bd0"/><text x="500" y="45" fill="#e7f1fb">0.1189</text>
+        <rect x="168" y="48" width="185.9" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="56" fill="#e7f1fb">0.1033</text>
+        <text x="4" y="92">只配上一屆</text>
+        <rect x="168" y="78" width="182.3" height="9" rx="2" fill="#e0b15a"/><text x="500" y="86" fill="#e7f1fb">0.1013</text>
+        <rect x="168" y="89" width="209.7" height="9" rx="2" fill="#d18bd0"/><text x="500" y="97" fill="#e7f1fb">0.1165</text>
+        <rect x="168" y="100" width="207.2" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="108" fill="#e7f1fb">0.1151</text>
+        <text x="4" y="144">拿掉上一屆</text>
+        <rect x="168" y="130" width="196.2" height="9" rx="2" fill="#e0b15a"/><text x="500" y="138" fill="#e7f1fb">0.1090</text>
+        <rect x="168" y="141" width="172.1" height="9" rx="2" fill="#d18bd0"/><text x="500" y="149" fill="#e7f1fb">0.0956</text>
+        <rect x="168" y="152" width="188.1" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="160" fill="#e7f1fb">0.1045</text>
+        <text x="4" y="196">拿掉更早選舉</text>
+        <rect x="168" y="182" width="318.6" height="9" rx="2" fill="#e0b15a"/><text x="500" y="190" fill="#e7f1fb">0.1770</text>
+        <rect x="168" y="193" width="216.9" height="9" rx="2" fill="#d18bd0"/><text x="500" y="201" fill="#e7f1fb">0.1205</text>
+        <rect x="168" y="204" width="187.4" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="212" fill="#e7f1fb">0.1041</text>
+        <text x="4" y="248">拿掉得票差</text>
+        <rect x="168" y="234" width="340.4" height="9" rx="2" fill="#e0b15a"/><text x="520" y="242" fill="#e7f1fb">0.1891</text>
+        <rect x="168" y="245" width="220.1" height="9" rx="2" fill="#d18bd0"/><text x="500" y="253" fill="#e7f1fb">0.1223</text>
+        <rect x="168" y="256" width="186.8" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="264" fill="#e7f1fb">0.1038</text>
+        <text x="4" y="300">拿掉投票率變化</text>
+        <rect x="168" y="286" width="291.8" height="9" rx="2" fill="#e0b15a"/><text x="500" y="294" fill="#e7f1fb">0.1621</text>
+        <rect x="168" y="297" width="203.8" height="9" rx="2" fill="#d18bd0"/><text x="500" y="305" fill="#e7f1fb">0.1132</text>
+        <rect x="168" y="308" width="185.4" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="316" fill="#e7f1fb">0.1030</text>
+      </g>
+    </svg>
+  </div>
+  <p class="note">橫軸滿格是 0.20。Ridge 把 16 個特徵一起放進去是 0.1786；只拿上一屆再配係數仍是 0.1013。兩種都高於不配係數的上一屆。</p>
+
+  <h3>臺灣 · 上一屆與「上一屆 + 經濟」按年</h3>
+  <p class="lede">上方的 0.0725 是四年平均。下面四組柱把年份拆開。上方年份選單會把沒選到的年份變淡。</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆</span><span><i style="background:#e0b15a"></i>上一屆 + 經濟 Ridge</span></div>
+    <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="臺灣 2012、2016、2020、2024。只有 2016 年上一屆加經濟的 Ridge 明顯短於上一屆。2024 年更長。">
+      <line x1="48" y1="240" x2="730" y2="240" stroke="#1c3348"/>
+      <text x="8" y="20" fill="#8ea4bb" font-size="12">0.20</text>
+      <text x="8" y="244" fill="#8ea4bb" font-size="12">0</text>
+      <g data-chart-year="2012">
+        <rect x="90" y="201.8" width="36" height="38.2" rx="3" fill="#3ee0c5"/>
+        <rect x="134" y="197.6" width="36" height="42.4" rx="3" fill="#e0b15a"/>
+        <text x="108" y="190" fill="#e7f1fb" font-size="12" text-anchor="middle">0.040</text>
+        <text x="152" y="186" fill="#e7f1fb" font-size="12" text-anchor="middle">0.045</text>
+        <text x="130" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2012</text>
+      </g>
+      <g data-chart-year="2016">
+        <rect x="260" y="147" width="36" height="93" rx="3" fill="#3ee0c5"/>
+        <rect x="304" y="195.9" width="36" height="44.1" rx="3" fill="#e0b15a"/>
+        <text x="278" y="136" fill="#e7f1fb" font-size="12" text-anchor="middle">0.098</text>
+        <text x="322" y="184" fill="#e7f1fb" font-size="12" text-anchor="middle">0.046</text>
+        <text x="300" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2016</text>
+      </g>
+      <g data-chart-year="2020">
+        <rect x="430" y="221.7" width="36" height="18.3" rx="3" fill="#3ee0c5"/>
+        <rect x="474" y="216.2" width="36" height="23.8" rx="3" fill="#e0b15a"/>
+        <text x="448" y="210" fill="#e7f1fb" font-size="12" text-anchor="middle">0.019</text>
+        <text x="492" y="204" fill="#e7f1fb" font-size="12" text-anchor="middle">0.025</text>
+        <text x="470" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2020</text>
+      </g>
+      <g data-chart-year="2024">
+        <rect x="600" y="88.4" width="36" height="151.6" rx="3" fill="#3ee0c5"/>
+        <rect x="644" y="74.6" width="36" height="165.4" rx="3" fill="#e0b15a"/>
+        <text x="618" y="78" fill="#e7f1fb" font-size="12" text-anchor="middle">0.160</text>
+        <text x="662" y="64" fill="#e7f1fb" font-size="12" text-anchor="middle">0.174</text>
+        <text x="640" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2024</text>
+      </g>
+    </svg>
+  </div>
+  <p class="note">2016 年 Ridge 從 0.0979 降到 0.0464。2012、2020、2024 都比上一屆高。四年平均 0.0725 幾乎是這一年拉下來的。</p>
+
+  <h3>打亂特徵組之後，誤差上升多少</h3>
+  <p class="lede">在「上一屆 + 教育 + 經濟」的 Random Forest 上置換一組。上升越多，模型越依賴那一組。這是預測依賴，不是因果。</p>
+  <div class="split">
+    <div class="card">
+      <h3>臺灣</h3>
+      <svg class="chart" viewBox="0 0 640 150" role="img" aria-label="臺灣群組置換。上一屆使 MAE 上升 0.0548，經濟 0.0006，教育是負 0.0002。">
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="36">上一屆</text>
+          <rect x="90" y="22" width="438" height="16" rx="3" fill="#3ee0c5"/>
+          <text x="536" y="35" fill="#e7f1fb">0.0548</text>
+          <text x="8" y="76">經濟</text>
+          <rect x="90" y="64" width="8" height="16" rx="3" fill="#e0b15a"/>
+          <text x="106" y="77" fill="#e7f1fb">0.0006</text>
+          <text x="8" y="116">教育</text>
+          <text x="90" y="117" fill="#e7f1fb">−0.0002</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格 0.06。教育打亂後誤差沒有上升。</p>
+    </div>
+    <div class="card">
+      <h3>美國</h3>
+      <svg class="chart" viewBox="0 0 640 150" role="img" aria-label="美國群組置換。上一屆使 MAE 上升 0.1284，經濟 0.0014，教育 0.0007。">
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="36">上一屆</text>
+          <rect x="90" y="22" width="458" height="16" rx="3" fill="#4cc3ff"/>
+          <text x="556" y="35" fill="#e7f1fb">0.1284</text>
+          <text x="8" y="76">經濟</text>
+          <rect x="90" y="64" width="6" height="16" rx="3" fill="#e0b15a"/>
+          <text x="104" y="77" fill="#e7f1fb">0.0014</text>
+          <text x="8" y="116">教育</text>
+          <rect x="90" y="104" width="4" height="16" rx="3" fill="#d18bd0"/>
+          <text x="102" y="117" fill="#e7f1fb">0.0007</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格 0.14。教育和經濟相對上一屆幾乎看不見。</p>
     </div>
   </div>
 
@@ -299,6 +499,10 @@
           table.rows[r].cells[i].style.display = (year === "all" || colYear === year) ? "" : "none";
         });
       }
+    });
+    document.querySelectorAll("[data-chart-year]").forEach(function (node) {
+      var y = node.getAttribute("data-chart-year");
+      node.style.opacity = (year === "all" || y === year) ? "1" : "0.22";
     });
   }
   sel.addEventListener("change", function () { showYear(sel.value); });
